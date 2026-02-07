@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+<title>Lì Xì Tết Bính Ngọ 2026</title>
+
+<style>
+:root {
+    --red-main:#d41a1a;
+    --gold:#ffd700;
+}
+
+* {
+    box-sizing:border-box;
+    user-select:none;
+    -webkit-tap-highlight-color:transparent;
+}
+
+body {
+    font-family:'Segoe UI',Tahoma,sans-serif;
+    background:radial-gradient(circle,#b22222,#4a0000);
+    margin:0;
+    padding:10px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    min-height:100vh;
+    color:white;
+    overflow:hidden;
+}
+
+h1 {
+    color:var(--gold);
+    margin-bottom:40px;
+    text-align:center;
+}
+
+#music-btn {
+    position:fixed;
+    top:20px;
+    right:20px;
+    width:40px;
+    height:40px;
+    background:var(--gold);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    z-index:1000;
+    border:2px solid white;
+}
+
+.envelopes-container {
+    display:flex;
+    gap:15px;
+    perspective:1000px;
+}
+
+.envelope-wrapper {
+    width:100px;
+    height:160px;
+    position:relative;
+    cursor:pointer;
+}
+
+.flap {
+    position:absolute;
+    top:0;
+    width:100%;
+    height:50px;
+    background:#b31616;
+    clip-path:polygon(0 0,100% 0,50% 100%);
+    transition:transform .5s;
+    transform-origin:top;
+    z-index:5;
+}
+
+.envelope-front {
+    position:absolute;
+    inset:0;
+    background:var(--red-main);
+    border-radius:8px;
+    box-shadow:0 5px 15px rgba(0,0,0,.4);
+    z-index:4;
+}
+
+.money-paper {
+    position:absolute;
+    top:5px;
+    left:5%;
+    width:90%;
+    height:140px;
+    background:#fff;
+    border-radius:4px;
+    opacity:0;
+    transition:.6s;
+    z-index:2;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    color:#2e7d32;
+}
+
+.money-paper .val {
+    font-size:1.2rem;
+    font-weight:bold;
+}
+
+.money-paper .wish {
+    font-size:.7rem;
+    color:#d84315;
+    font-weight:bold;
+}
+
+.envelope-wrapper.open .flap {
+    transform:rotateX(180deg);
+}
+
+.envelope-wrapper.open .money-paper {
+    transform:translateY(-90px);
+    opacity:1;
+    z-index:6;
+}
+
+.btn {
+    margin-top:30px;
+    padding:12px 25px;
+    background:var(--gold);
+    color:#8b0000;
+    border:none;
+    border-radius:25px;
+    font-weight:bold;
+}
+
+#status-msg {
+    margin-top:15px;
+    color:var(--gold);
+    font-weight:bold;
+}
+
+/* ===== THÔNG BÁO TRƯỚC KHI CHƠI ===== */
+.notice-overlay {
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.75);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:2000;
+}
+
+.notice-box {
+    background:#b22222;
+    border:3px solid var(--gold);
+    border-radius:15px;
+    padding:25px;
+    text-align:center;
+    max-width:320px;
+    animation:pop .4s;
+}
+
+.notice-box h2 {
+    color:var(--gold);
+}
+
+.money-list {
+    font-size:1.2rem;
+    font-weight:bold;
+    color:#ffd700;
+    margin:10px 0;
+}
+
+.notice-box button {
+    margin-top:15px;
+    padding:10px 22px;
+    background:var(--gold);
+    color:#8b0000;
+    border:none;
+    border-radius:20px;
+    font-weight:bold;
+}
+
+@keyframes pop {
+    from {transform:scale(.7);opacity:0}
+    to {transform:scale(1);opacity:1}
+}
+</style>
+</head>
+
+<body oncontextmenu="return false">
+
+<!-- ===== THÔNG BÁO ===== -->
+<div id="preNotice" class="notice-overlay" style="display:none">
+    <div class="notice-box">
+        <h2>🎊 THÔNG BÁO LÌ XÌ 🎊</h2>
+        <p>Bạn có thể nhận được:</p>
+        <div class="money-list">20K – 40K – 50K – 100K</div>
+        <p style="font-size:.85rem">Mỗi người chỉ nhận lộc <b>1 lần</b> 🍀</p>
+        <button onclick="closeNotice()">Bắt đầu nhận lộc</button>
+    </div>
+</div>
+
+<audio id="bgMusic" loop src="BurnosMart_MNMBA.mp3"></audio>
+<audio id="celebrateSound" src="https://assets.mixkit.co/active_storage/sfx/2013/2013-preview.mp3"></audio>
+
+<div id="music-btn" onclick="toggleMusic()">🎵</div>
+
+<h1>🧧 LÌ XÌ BÍNH NGỌ 2026 🧧</h1>
+
+<div class="envelopes-container">
+    <div class="envelope-wrapper" onclick="openEnvelope(this,0)">
+        <div class="flap"></div>
+        <div class="money-paper"><div class="val">?</div><div class="wish">...</div></div>
+        <div class="envelope-front"></div>
+    </div>
+    <div class="envelope-wrapper" onclick="openEnvelope(this,1)">
+        <div class="flap"></div>
+        <div class="money-paper"><div class="val">?</div><div class="wish">...</div></div>
+        <div class="envelope-front"></div>
+    </div>
+    <div class="envelope-wrapper" onclick="openEnvelope(this,2)">
+        <div class="flap"></div>
+        <div class="money-paper"><div class="val">?</div><div class="wish">...</div></div>
+        <div class="envelope-front"></div>
+    </div>
+</div>
+
+<div id="status-msg">Chạm để chọn bao lì xì!</div>
+<button class="btn" onclick="resetGame()">Chơi lượt mới</button>
+
+<script>
+const STORAGE_KEY="user_lixi_2026";
+const moneyValues=[20,40,50,100];
+const wishes=["Vạn Sự Như Ý","An Khang Thịnh Vượng","Tấn Tài Tấn Lộc","Sức Khỏe Dồi Dào"];
+const bgMusic=document.getElementById("bgMusic");
+let isMusicPlaying=false;
+
+function toggleMusic(){
+    bgMusic.paused?bgMusic.play():bgMusic.pause();
+}
+
+function closeNotice(){
+    document.getElementById("preNotice").style.display="none";
+}
+
+function initGame(){
+    const saved=localStorage.getItem(STORAGE_KEY);
+    if(!saved){
+        document.getElementById("preNotice").style.display="flex";
+        document.querySelectorAll(".envelope-wrapper").forEach(env=>{
+            const v=moneyValues[Math.floor(Math.random()*moneyValues.length)];
+            const w=wishes[Math.floor(Math.random()*wishes.length)];
+            env.querySelector(".val").innerText=v+"K";
+            env.querySelector(".wish").innerText=w;
+        });
+    } else {
+        const d=JSON.parse(saved);
+        const env=document.querySelectorAll(".envelope-wrapper")[d.index];
+        env.classList.add("open");
+        env.querySelector(".val").innerText=d.money;
+        env.querySelector(".wish").innerText=d.wish;
+        document.getElementById("status-msg").innerText="Bạn đã nhận lộc rồi 🎉";
+    }
+}
+
+function openEnvelope(el,index){
+    if(localStorage.getItem(STORAGE_KEY)) return;
+    el.classList.add("open");
+    const money=el.querySelector(".val").innerText;
+    const wish=el.querySelector(".wish").innerText;
+    localStorage.setItem(STORAGE_KEY,JSON.stringify({index,money,wish}));
+    document.getElementById("status-msg").innerText=`Chúc mừng bạn nhận ${money}!`;
+    document.getElementById("celebrateSound").play();
+}
+
+function resetGame(){
+    alert("Mỗi người chỉ nhận lộc 1 lần nhé!");
+}
+
+initGame();
+</script>
+</body>
+</html>
